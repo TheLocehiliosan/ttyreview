@@ -1,0 +1,16 @@
+---
+description: Locked ttyreview architecture and product decisions
+alwaysApply: true
+---
+
+# ttyreview core
+
+- Language: Rust. Async: Tokio + reqwest. TUI: ratatui + crossterm with background fetch tasks and channels.
+- Playback: **suspend-and-exec** external viewer only (no embedded/PTY viewport in v1).
+- Terminology: **player** = NetHack account name (CLI `PLAYER`(s) or `default_players`); **viewer** = ttyrec tool (`viewers` / `default_viewer` / `--viewer-cmd`).
+- Default viewer argv: `ipbt --utf8-linedraw -u -T {file}` (fallback `ttyplay {file}`).
+- Cache: decompress whatever the server sent, store uniform `.ttyrec.gz`, materialize raw temp for the viewer.
+- Servers: NAO (alt.org) + Hardfought (default region `us` × configured games; eu/au optional). Default games: NetHack 36x/37x-hdf, NetHack 343-hdf, TNNT, NetHackathon.
+- Config: optional TOML (XDG); never auto-write on normal runs; helpers `init` / `config path|show|edit`.
+- Versioning: SemVer in Cargo.toml. License: MIT.
+- TUI chrome shows live terminal size as `COLSxROWS`.

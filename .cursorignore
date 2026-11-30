@@ -1,0 +1,5 @@
+target/
+**/*.ttyrec
+**/*.ttyrec.gz
+**/*.ttyrec.bz2
+**/*.ttyrec.xz

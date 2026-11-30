@@ -1,0 +1,51 @@
+[package]
+name = "ttyreview"
+version = "1.0.0"
+edition = "2021"
+description = "Search and review NetHack ttyrec recordings from public servers"
+authors = ["Tim Byrne <sultan@locehilios.com>"]
+license = "MIT"
+repository = "https://github.com/TheLocehiliosan/ttyreview"
+homepage = "https://github.com/TheLocehiliosan/ttyreview"
+readme = "README.md"
+keywords = ["nethack", "ttyrec", "tui"]
+categories = ["command-line-utilities", "games"]
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+bzip2 = "0.5"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+dirs = "6"
+flate2 = "1"
+hex = "0.4"
+regex = "1"
+sha2 = "0.10"
+# native-roots: rustls alone (webpki-roots) failed on macOS with UnknownIssuer for public NetHack hosts
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "gzip", "stream"] }
+scraper = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "fs", "process", "io-util"] }
+toml = "0.8"
+ratatui = "0.29"
+url = "2"
+xz2 = "0.1"
+chromiumoxide = "0.9.1"
+futures = "0.3.34"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"

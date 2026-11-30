@@ -1,0 +1,16 @@
+---
+description: Rust module layout and error handling for ttyreview
+globs: src/**/*.rs
+alwaysApply: false
+---
+
+# Rust modules
+
+- `config.rs` — defaults + TOML + init/edit helpers
+- `adapters/` — `ServerAdapter` trait; `nao`, `hardfought`
+- `cache.rs` — download normalize gzip + materialize raw
+- `play.rs` — spawn external player
+- `fetch.rs` — fan-out + channel events
+- `ui/` — ratatui app loop
+- Prefer `thiserror` for library-ish errors; `anyhow` at CLI/UI edges.
+- Keep adapters returning `Recording` with stable `cache_key`.

@@ -1,0 +1,39 @@
+# ttyreview configuration
+# Copy via: ttyreview init
+# Docs: https://github.com/TheLocehiliosan/ttyreview
+#
+# Terminology:
+#   NetHack *player*  = account name you search for (CLI PLAYERs or default_players)
+#   *viewer*          = external ttyrec tool (ipbt, ttyplay, …)
+
+# Used when CLI omits PLAYER names (empty / omit to require CLI)
+# default_players = ["elron"]
+# Legacy singular form still loads: default_player = "elron"
+
+# Search nethack.alt.org (NAO) recent userdata ttyrecs
+nao_recent_enabled = true
+
+# Search NAO archive browse (may open Chromium for Cloudflare)
+nao_archive_enabled = false
+
+# Search Hardfought (all configured regions × games)
+hdf_enabled = true
+
+# Hardfought game modes to search
+hdf_games = ["NetHack 36x/37x-hdf", "NetHack 343-hdf", "TNNT", "NetHackathon"]
+
+# Hardfought regions (us / eu / au)
+hdf_regions = ["us"]
+
+# Named ttyrec viewers. Each cmd must include {file}.
+viewers = [
+  { name = "ipbt", cmd = ["ipbt", "--utf8-linedraw", "-u", "-T", "{file}"] },
+  { name = "ttyplay", cmd = ["ttyplay", "{file}"] },
+]
+default_viewer = "ipbt"
+
+# Where downloaded ttyrecs are stored (normalized as .ttyrec.gz)
+# cache_dir = "/home/you/.cache/ttyreview"
+
+# Initial merged list page size (load-more fetches more)
+page_size = 30
