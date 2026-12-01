@@ -6,7 +6,7 @@ use tokio::sync::mpsc;
 
 use crate::adapters::hardfought::{HardfoughtAdapter, HdfProgress};
 use crate::adapters::nao::NaoAdapter;
-use crate::adapters::{hdf_browse_slug, ArchivePage, ServerAdapter};
+use crate::adapters::{ArchivePage, ServerAdapter};
 use crate::cache::Cache;
 use crate::config::Config;
 use crate::recording::Recording;
@@ -65,12 +65,10 @@ fn units_per_player(cfg: &Config) -> usize {
         n += 1;
     }
     if cfg.hdf_enabled {
-        let games = cfg
+        n += cfg
             .hdf_games
-            .iter()
-            .filter(|g| hdf_browse_slug(g).is_some())
-            .count();
-        n += games.saturating_mul(cfg.hdf_regions.len());
+            .len()
+            .saturating_mul(cfg.hdf_regions.len());
     }
     n
 }
@@ -86,9 +84,7 @@ pub fn expected_load_more_units(cfg: &Config, source: &str) -> usize {
         1
     } else if cfg.hdf_enabled {
         cfg.hdf_games
-            .iter()
-            .filter(|g| hdf_browse_slug(g).is_some())
-            .count()
+            .len()
             .saturating_mul(cfg.hdf_regions.len())
             .max(1)
     } else {

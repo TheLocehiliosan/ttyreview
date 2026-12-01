@@ -23,12 +23,13 @@ ttyreview                          # config default_players, or open TUI player 
 
 ### Config
 
-No config file is required. Defaults enable NAO recent and Hardfought (www browse for the default games × `us`; see [hardfought ttyrecs](https://www.hardfought.org/nethack/ttyrecs/)); NAO archive browse is off until you opt in. Named viewers default to detected `ipbt` / `ttyplay`.
+No config file is required. Defaults enable NAO recent and Hardfought (www browse for default game ids `nethack`/`nh343`/`tnnt`/`nethackathon` × `us`; see [hardfought ttyrecs](https://www.hardfought.org/nethack/ttyrecs/) and `ttyreview hdf games`); NAO archive browse is off until you opt in. Named viewers default to detected `ipbt` / `ttyplay`.
 
 Useful knobs:
 
 - `default_players` — omit CLI `PLAYER`s when set (legacy `default_player` still loads)
 - `viewers` / `default_viewer` — named ttyrec tools; Enter uses the default
+- `hdf_games` — Hardfought game ids (see `ttyreview hdf games`)
 - `nao_archive_enabled = true` — Chromium-backed NAO archive browse
 
 ```bash
@@ -36,6 +37,7 @@ ttyreview init              # write commented config.toml (XDG / Application Sup
 ttyreview config path
 ttyreview config show
 ttyreview config edit       # init if missing, then $EDITOR
+ttyreview hdf games         # list Hardfought game ids for hdf_games
 ttyreview cache path
 ttyreview cache clear              # ttyrecs + NAO archive lists
 ttyreview cache clear --lists-only # NAO archive lists only

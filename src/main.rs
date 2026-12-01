@@ -11,7 +11,11 @@ mod ui;
 use anyhow::{bail, Result};
 use clap::{Parser, Subcommand};
 
-use crate::config::{config_path, effective_config_toml, load_config, open_in_editor, write_config_file};
+use crate::adapters::hardfought::list_hdf_games;
+use crate::config::{
+    config_path, effective_config_toml, load_config, open_in_editor, write_config_file,
+    DEFAULT_HDF_GAMES,
+};
 use crate::httputil::http_client;
 
 #[derive(Parser, Debug)]
@@ -57,6 +61,11 @@ enum Commands {
         #[command(subcommand)]
         action: CacheAction,
     },
+    /// Hardfought helpers
+    Hdf {
+        #[command(subcommand)]
+        action: HdfAction,
+    },
 }
 
 #[derive(Subcommand, Debug)]
@@ -79,6 +88,12 @@ enum CacheAction {
         #[arg(long)]
         lists_only: bool,
     },
+}
+
+#[derive(Subcommand, Debug)]
+enum HdfAction {
+    /// List Hardfought game ids from the public ttyrecs index
+    Games,
 }
 
 #[tokio::main]
@@ -135,6 +150,34 @@ async fn main() -> Result<()> {
             }
             return Ok(());
         }
+        Some(Commands::Hdf { action }) => match action {
+            HdfAction::Games => {
+                let client = http_client()?;
+                let games = list_hdf_games(&client).await?;
+                if games.is_empty() {
+                    bail!("No Hardfought games found on {}", "https://www.hardfought.org/nethack/ttyrecs/");
+                }
+                let id_width = games
+                    .iter()
+                    .map(|g| g.id.len())
+                    .max()
+                    .unwrap_or(2)
+                    .max(2);
+                println!("{:<id_width$}  name", "id");
+                for g in &games {
+                    println!("{:<id_width$}  {}", g.id, g.name);
+                }
+                let sample = DEFAULT_HDF_GAMES
+                    .iter()
+                    .map(|s| format!("\"{s}\""))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                println!();
+                println!("# Example config (defaults):");
+                println!("# hdf_games = [{sample}]");
+                return Ok(());
+            }
+        },
         None => {}
     }
 

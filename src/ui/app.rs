@@ -1068,7 +1068,7 @@ fn fixture_recordings(player: &str) -> Vec<Recording> {
         Recording {
             server: "hardfought".into(),
             region: Some("us".into()),
-            game: "NetHack 36x/37x-hdf".into(),
+            game: "nethack".into(),
             player: player.into(),
             started_at: Utc.with_ymd_and_hms(2026, 11, 27, 11, 0, 0).unwrap(),
             size_bytes: Some(800_000),
@@ -1079,7 +1079,7 @@ fn fixture_recordings(player: &str) -> Vec<Recording> {
         Recording {
             server: "hardfought".into(),
             region: Some("eu".into()),
-            game: "TNNT".into(),
+            game: "tnnt".into(),
             player: player.into(),
             started_at: Utc.with_ymd_and_hms(2026, 11, 20, 8, 30, 12).unwrap(),
             size_bytes: Some(450_000),

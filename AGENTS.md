@@ -12,6 +12,7 @@ cargo run --                          # default_players, or TUI player editor (`
 cargo run -- init
 cargo run -- config path|show|edit
 cargo run -- cache path|clear [--lists-only]
+cargo run -- hdf games                # list Hardfought game ids for hdf_games
 # hidden: --fixtures (mock TUI list), --list (stdout debug dump)
 ```
 
@@ -19,7 +20,8 @@ Config (optional): `ttyreview config path` (XDG, e.g. `~/.config/ttyreview/confi
 `default_players`, `viewers` / `default_viewer`. Legacy `default_player` / `viewer_cmd` still load.  
 Cache: XDG cache dir / `cache_dir` in config; ttyrecs as `.ttyrec.gz`, NAO archive lists under `archive-lists/` (24h TTL). Clear with `ttyreview cache clear` / `--lists-only`.  
 NAO archive (`nao_archive_enabled`): Chromium CDP browse into persistent `nao-chromium-profile/` beside config; wait for CF in-window. Override browser with `TTYREVIEW_BROWSER`. Soft warning when CF times out.  
-Hardfought: www.hardfought.org `/nh/{game}/browsettyrec-{region}.php` only (index: `/nethack/ttyrecs/`); no regional userdata hosts.
+Hardfought: www.hardfought.org `/nh/{game_id}/browsettyrec-{region}.php` only (index: `/nethack/ttyrecs/`); no regional userdata hosts.  
+`hdf_games` holds Hardfought **game ids** (e.g. `nethack`, `evil`, `xnh`); list them with `ttyreview hdf games`. Defaults: `nethack`, `nh343`, `tnnt`, `nethackathon`.
 
 **Terminology:** CLI `PLAYER`(s) / `default_players` = NetHack accounts; `viewers` = ttyrec tools (`ipbt`/`ttyplay`). Multi-account lists show a player column.  
 TUI: `r` refresh fetch; `p` edit players (Enter add/apply, Del remove, Ctrl-S search).

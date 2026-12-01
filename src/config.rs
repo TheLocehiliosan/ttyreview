@@ -7,13 +7,8 @@ use serde::{Deserialize, Serialize};
 
 pub const APP_NAME: &str = "ttyreview";
 
-/// Default Hardfought games (display names used in config).
-pub const DEFAULT_HDF_GAMES: &[&str] = &[
-    "NetHack 36x/37x-hdf",
-    "NetHack 343-hdf",
-    "TNNT",
-    "NetHackathon",
-];
+/// Default Hardfought game ids (`/nh/{id}/` browse path segment).
+pub const DEFAULT_HDF_GAMES: &[&str] = &["nethack", "nh343", "tnnt", "nethackathon"];
 
 pub const DEFAULT_HDF_REGIONS: &[&str] = &["us"];
 
@@ -314,7 +309,7 @@ nao_archive_enabled = {nao_archive}
 # Search Hardfought (all configured regions × games)
 hdf_enabled = {hdf}
 
-# Hardfought game modes to search
+# Hardfought game ids to search (see: ttyreview hdf games)
 hdf_games = {games}
 
 # Hardfought regions (us / eu / au)

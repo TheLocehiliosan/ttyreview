@@ -29,14 +29,3 @@ pub trait ServerAdapter: Send + Sync {
         page: u32,
     ) -> Result<ArchivePage>;
 }
-
-/// Map Hardfought config game display name → browse slug under `/nh/`.
-pub fn hdf_browse_slug(display: &str) -> Option<&'static str> {
-    match display {
-        "NetHack 36x/37x-hdf" => Some("nethack"),
-        "NetHack 343-hdf" => Some("nh343"),
-        "TNNT" => Some("tnnt"),
-        "NetHackathon" => Some("nethackathon"),
-        _ => None,
-    }
-}

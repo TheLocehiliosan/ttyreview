@@ -19,8 +19,8 @@ nao_archive_enabled = false
 # Search Hardfought (all configured regions × games)
 hdf_enabled = true
 
-# Hardfought game modes to search
-hdf_games = ["NetHack 36x/37x-hdf", "NetHack 343-hdf", "TNNT", "NetHackathon"]
+# Hardfought game ids to search (see: ttyreview hdf games)
+hdf_games = ["nethack", "nh343", "tnnt", "nethackathon"]
 
 # Hardfought regions (us / eu / au)
 hdf_regions = ["us"]
